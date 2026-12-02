@@ -32,7 +32,6 @@
 ### Data types
 
 * [`Nrpe::Sslversion`](#Nrpe--Sslversion)
-* [`Nrpe::Syslogfacility`](#Nrpe--Syslogfacility)
 
 ## Classes
 
@@ -193,7 +192,7 @@ Default value: `$nrpe::params::dont_blame_nrpe`
 
 ##### <a name="-nrpe--log_facility"></a>`log_facility`
 
-Data type: `Nrpe::Syslogfacility`
+Data type: `Stdlib::Syslogfacility`
 
 The syslog facility that should be used for logging purposes.
 
@@ -614,8 +613,3 @@ The Nrpe::Sslversion data type.
 
 Alias of `Enum['SSLv2', 'SSLv2+', 'SSLv3', 'SSLv3+', 'TLSv1', 'TLSv1+', 'TLSv1.1', 'TLSv1.1+', 'TLSv1.2', 'TLSv1.2+']`
 
-### <a name="Nrpe--Syslogfacility"></a>`Nrpe::Syslogfacility`
-
-The Nrpe::Syslogfacility data type.
-
-Alias of `Enum['user', 'mail', 'daemon', 'auth', 'syslog', 'lpr', 'news', 'uucp', 'cron', 'authpriv', 'ftp', 'ntp', 'security', 'console', 'solaris-cron', 'local0', 'local1', 'local2', 'local3', 'local4', 'local5', 'local6', 'local7']`
