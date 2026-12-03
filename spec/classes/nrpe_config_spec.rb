@@ -50,6 +50,26 @@ describe 'nrpe::config' do
           it { is_expected.to contain_user('nrpe').with_groups(%w[foo bar]) }
         end
       end
+
+      describe 'allow_bash_command_substitution' do
+        context 'by default' do
+          let(:pre_condition) { 'include nrpe' }
+
+          it { is_expected.to contain_concat__fragment('nrpe main config').without_content(%r{^allow_bash_command_substitution=}) }
+        end
+
+        context 'when true' do
+          let(:pre_condition) { "class { 'nrpe': allow_bash_command_substitution => true }" }
+
+          it { is_expected.to contain_concat__fragment('nrpe main config').with_content(%r{^allow_bash_command_substitution=1$}) }
+        end
+
+        context 'when false' do
+          let(:pre_condition) { "class { 'nrpe': allow_bash_command_substitution => false }" }
+
+          it { is_expected.to contain_concat__fragment('nrpe main config').with_content(%r{^allow_bash_command_substitution=0$}) }
+        end
+      end
     end
   end
 end
