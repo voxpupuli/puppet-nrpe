@@ -50,9 +50,11 @@ describe 'nrpe::plugin' do
 
       it do
         is_expected.to contain_file(platform[:file]).with(
-          'owner' => 'root',
-          'group' => platform[:group],
-          'mode'  => '0755',
+          'ensure' => 'present',
+          'source' => 'puppet:///modules/profile/nrpe/check_users',
+          'owner'  => 'root',
+          'group'  => platform[:group],
+          'mode'   => '0755',
         ).that_requires("Package[#{platform[:package]}]")
       end
 
@@ -72,6 +74,30 @@ describe 'nrpe::plugin' do
             'mode'  => '0750',
           )
         end
+      end
+
+      context 'with content' do
+        let(:params) { { content: "#!/bin/sh\necho OK\n" } }
+
+        it { is_expected.to contain_file(platform[:file]).with_content("#!/bin/sh\necho OK\n").without_source }
+      end
+
+      context 'with both content and source' do
+        let(:params) { { content: 'foo', source: 'puppet:///modules/profile/nrpe/check_users' } }
+
+        it { is_expected.to compile.and_raise_error(%r{Use one of `content` or `source`, not both}) }
+      end
+
+      context 'with neither content nor source' do
+        let(:params) { {} }
+
+        it { is_expected.to compile.and_raise_error(%r{One of `content` or `source` should be specified}) }
+      end
+
+      context 'with ensure absent and no content or source' do
+        let(:params) { { ensure: 'absent' } }
+
+        it { is_expected.to contain_file(platform[:file]).with_ensure('absent') }
       end
     end
   end
