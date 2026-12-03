@@ -612,4 +612,3 @@ Default value: `undef`
 The Nrpe::Sslversion data type.
 
 Alias of `Enum['SSLv2', 'SSLv2+', 'SSLv3', 'SSLv3+', 'TLSv1', 'TLSv1+', 'TLSv1.1', 'TLSv1.1+', 'TLSv1.2', 'TLSv1.2+']`
-
