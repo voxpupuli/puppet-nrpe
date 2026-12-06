@@ -128,11 +128,12 @@ Default value: `['127.0.0.1']`
 
 ##### <a name="-nrpe--server_address"></a>`server_address`
 
-Data type: `Stdlib::IP::Address`
+Data type: `Optional[Stdlib::IP::Address]`
 
 Specifies the IP address of the inteface that NRPE should bind to. Useful when the system has more than one interface.
+When `undef`, NRPE binds to all IPv4 and IPv6 interfaces.
 
-Default value: `'0.0.0.0'`
+Default value: `undef`
 
 ##### <a name="-nrpe--commands"></a>`commands`
 

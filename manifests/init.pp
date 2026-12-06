@@ -25,6 +25,7 @@
 #   Specifies the hosts that NRPE will accept connections from.
 # @param server_address
 #   Specifies the IP address of the inteface that NRPE should bind to. Useful when the system has more than one interface.
+#   When `undef`, NRPE binds to all IPv4 and IPv6 interfaces.
 # @param commands
 #   A Hash of `nrpe::command` resources you want to create.  Recommended when you want to define `nrpe::command`s in hiera data.
 # @param plugins
@@ -114,7 +115,7 @@
 #
 class nrpe (
   Array[Variant[Stdlib::Fqdn,Stdlib::IP::Address]] $allowed_hosts       = ['127.0.0.1'],
-  Stdlib::IP::Address                  $server_address                  = '0.0.0.0',
+  Optional[Stdlib::IP::Address]        $server_address                  = undef,
   Hash                                 $commands                        = {},
   Hash                                 $plugins                         = {},
   Integer[0]                           $command_timeout                 = 60,
