@@ -7,7 +7,7 @@
   String                                           $nrpe_group,
   Array[Variant[Stdlib::Fqdn,Stdlib::IP::Address]] $allowed_hosts,
   Enum['0','1']                                    $dont_blame_nrpe,
-  Optional[Boolean]                                $allow_bash_command_substitution,
+  Optional[Enum['0','1']]                          $allow_bash_command_substitution,
   Stdlib::Absolutepath                             $libdir,
   Optional[Stdlib::Absolutepath]                   $command_prefix,
   Enum['0','1']                                    $debug,
@@ -130,7 +130,7 @@ dont_blame_nrpe=<%= $dont_blame_nrpe %>
 #         1=allow bash command substitutions
 
 #allow_bash_command_substitution=0
-<% if $allow_bash_command_substitution { -%>
+<% unless $allow_bash_command_substitution =~ Undef { -%>
 allow_bash_command_substitution=<%= $allow_bash_command_substitution %>
 <%- } -%>
 
