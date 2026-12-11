@@ -106,6 +106,18 @@ describe 'nrpe::command' do
         it { is_expected.to contain_file(platform[:file]).with_content(%r{^command\[check_users\]=#{platform[:sudo]} -u postgres /opt/plugins/check_foo$}) }
       end
 
+      context 'with a custom sudo_command' do
+        let(:params) { { command: 'check_users', sudo: true, sudo_command: '/usr/local/bin/sudo' } }
+
+        it { is_expected.to contain_file(platform[:file]).with_content(%r{^command\[check_users\]=/usr/local/bin/sudo -u root #{platform[:libdir]}/check_users$}) }
+      end
+
+      context 'with sudo, sudo_user and a custom sudo_command' do
+        let(:params) { { command: 'check_users', sudo: true, sudo_user: 'postgres', sudo_command: '/usr/local/bin/sudo' } }
+
+        it { is_expected.to contain_file(platform[:file]).with_content(%r{^command\[check_users\]=/usr/local/bin/sudo -u postgres #{platform[:libdir]}/check_users$}) }
+      end
+
       context 'with command_file_default_mode set on nrpe' do
         let(:pre_condition) { "class { 'nrpe': command_file_default_mode => '0600' }" }
 
