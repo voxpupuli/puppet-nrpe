@@ -20,6 +20,14 @@ describe 'nrpe::config::ssl' do
 
         it { is_expected.to contain_concat__fragment('nrpe ssl fragment') }
 
+        it do
+          is_expected.to contain_concat__fragment('nrpe ssl fragment')
+            .with_content(%r{^ssl_version=TLSv1\.2\+$})
+            .with_content(%r{^ssl_cipher_list=DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES256-SHA256$})
+            .with_content(%r{^ssl_client_certs=1$})
+            .with_content(%r{^ssl_logging=0x00$})
+        end
+
         case facts[:os]['family']
         when 'FreeBSD'
           it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl').with_ensure('directory') }
@@ -32,6 +40,68 @@ describe 'nrpe::config::ssl' do
           it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/nrpe-cert.pem').with_ensure('file').with_content('cert file content') }
           it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/nrpe-key.pem').with_ensure('file').with_content('key file content') }
         end
+
+        case facts[:os]['family']
+        when 'FreeBSD'
+          it do
+            is_expected.to contain_concat__fragment('nrpe ssl fragment')
+              .with_content(%r{^ssl_cacert_file=/usr/local/etc/nrpe-ssl/ca-cert\.pem$})
+              .with_content(%r{^ssl_cert_file=/usr/local/etc/nrpe-ssl/nrpe-cert\.pem$})
+              .with_content(%r{^ssl_privatekey_file=/usr/local/etc/nrpe-ssl/nrpe-key\.pem$})
+          end
+        else
+          it do
+            is_expected.to contain_concat__fragment('nrpe ssl fragment')
+              .with_content(%r{^ssl_cacert_file=/etc/nagios/nrpe-ssl/ca-cert\.pem$})
+              .with_content(%r{^ssl_cert_file=/etc/nagios/nrpe-ssl/nrpe-cert\.pem$})
+              .with_content(%r{^ssl_privatekey_file=/etc/nagios/nrpe-ssl/nrpe-key\.pem$})
+          end
+        end
+      end
+
+      context 'with custom ssl parameters' do
+        let(:pre_condition) do
+          <<~PUPPET
+            class { 'nrpe':
+              ssl_cert_file_content       => 'cert file content',
+              ssl_privatekey_file_content => 'key file content',
+              ssl_cacert_file_content     => 'ca cert file content',
+              ssl_version                 => 'TLSv1.2',
+              ssl_ciphers                 => ['ECDHE-RSA-AES256-GCM-SHA384', 'ECDHE-RSA-AES128-GCM-SHA256'],
+              ssl_client_certs            => 'require',
+              ssl_log_remote_ip           => true,
+              ssl_log_cipher              => true,
+              nrpe_ssl_dir                => '/etc/nrpe-tls',
+            }
+          PUPPET
+        end
+
+        it do
+          is_expected.to contain_concat__fragment('nrpe ssl fragment')
+            .with_content(%r{^ssl_version=TLSv1\.2$})
+            .with_content(%r{^ssl_cipher_list=ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256$})
+            .with_content(%r{^ssl_client_certs=2$})
+            .with_content(%r{^ssl_logging=0x0a$})
+            .with_content(%r{^ssl_cacert_file=/etc/nrpe-tls/ca-cert\.pem$})
+        end
+
+        it { is_expected.to contain_file('/etc/nrpe-tls').with_ensure('directory').with_mode('0750') }
+        it { is_expected.to contain_file('/etc/nrpe-tls/nrpe-key.pem').with_mode('0640').with_owner('root') }
+      end
+
+      context 'with ssl_client_certs no' do
+        let(:pre_condition) do
+          <<~PUPPET
+            class { 'nrpe':
+              ssl_cert_file_content       => 'cert file content',
+              ssl_privatekey_file_content => 'key file content',
+              ssl_cacert_file_content     => 'ca cert file content',
+              ssl_client_certs            => 'no',
+            }
+          PUPPET
+        end
+
+        it { is_expected.to contain_concat__fragment('nrpe ssl fragment').with_content(%r{^ssl_client_certs=0$}) }
       end
     end
   end
