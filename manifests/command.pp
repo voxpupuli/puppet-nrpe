@@ -51,5 +51,6 @@ define nrpe::command (
     owner   => $owner,
     group   => pick($group, $nrpe::params::nrpe_files_group),
     mode    => pick($file_mode, $nrpe::command_file_default_mode),
+    require => File['nrpe_include_dir'],
   }
 }

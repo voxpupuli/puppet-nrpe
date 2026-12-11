@@ -68,6 +68,8 @@ describe 'nrpe::command' do
         ).that_requires("Package[#{platform[:package]}]")
       end
 
+      it { is_expected.to contain_file(platform[:file]).that_requires('File[nrpe_include_dir]') }
+
       context 'with a custom owner, group and mode' do
         let(:params) do
           super().merge(
