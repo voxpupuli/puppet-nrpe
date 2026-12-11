@@ -24,7 +24,7 @@
 # @param allowed_hosts
 #   Specifies the hosts that NRPE will accept connections from.
 # @param server_address
-#   Specifies the IP address of the inteface that NRPE should bind to. Useful when the system has more than one interface.
+#   Specifies the IP address of the interface that NRPE should bind to. Useful when the system has more than one interface.
 #   When `undef`, NRPE binds to all IPv4 and IPv6 interfaces.
 # @param commands
 #   A Hash of `nrpe::command` resources you want to create.  Recommended when you want to define `nrpe::command`s in hiera data.
@@ -59,7 +59,7 @@
 # @param nrpe_group
 #   Determines the effective group that the NRPE daemon should run as.
 # @param nrpe_pid_file
-#   The name of the file in which the NRPE daemon should write it's process ID number.
+#   The name of the file in which the NRPE daemon should write its process ID number.
 # @param command_file_default_mode
 #   The default file mode to use when creating NRPE command files in the includedir.
 # @param supplementary_groups
@@ -77,7 +77,7 @@
 # @param ssl_ciphers
 #   An array of ciphers that should be allowed by NRPE.  The defaults are for RSA keys and were taken from https://github.com/ssllabs/research/wiki/SSL-and-TLS-Deployment-Best-Practices.
 # @param ssl_client_certs
-#   This options determines client certificate usage.
+#   This option determines client certificate usage.
 # @param ssl_log_startup_params
 #   Whether to log startup SSL/TLS parameters.
 # @param ssl_log_remote_ip

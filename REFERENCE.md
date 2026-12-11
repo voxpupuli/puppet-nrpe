@@ -130,7 +130,7 @@ Default value: `['127.0.0.1']`
 
 Data type: `Optional[Stdlib::IP::Address]`
 
-Specifies the IP address of the inteface that NRPE should bind to. Useful when the system has more than one interface.
+Specifies the IP address of the interface that NRPE should bind to. Useful when the system has more than one interface.
 When `undef`, NRPE binds to all IPv4 and IPv6 interfaces.
 
 Default value: `undef`
@@ -267,7 +267,7 @@ Default value: `$nrpe::params::nrpe_group`
 
 Data type: `Stdlib::Absolutepath`
 
-The name of the file in which the NRPE daemon should write it's process ID number.
+The name of the file in which the NRPE daemon should write its process ID number.
 
 Default value: `$nrpe::params::nrpe_pid_file`
 
@@ -339,7 +339,7 @@ Default value: `$nrpe::params::ssl_ciphers`
 
 Data type: `Enum['no','ask','require']`
 
-This options determines client certificate usage.
+This option determines client certificate usage.
 
 Default value: `$nrpe::params::ssl_client_certs`
 

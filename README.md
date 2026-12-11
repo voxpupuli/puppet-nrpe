@@ -106,8 +106,7 @@ This module has been documented with [puppet-strings](https://github.com/puppetl
 
 ### Oracle Linux
 
-* On EL7, this module requires the EPEL and Optional Updates repositories to be enabled
-* On EL8 and later, this module requires the EPEL and CodeReady Builder repositories to be enabled
+* This module requires the EPEL and CodeReady Builder repositories to be enabled
 
 ### Solaris
 
@@ -117,7 +116,7 @@ This module has been documented with [puppet-strings](https://github.com/puppetl
 
 Improvements and bug fixes are greatly appreciated.
 
-To regenerate the [REFERENCE.MD](REFERENCE.md) file, please run the rake task as follows.
+To regenerate the [REFERENCE.md](REFERENCE.md) file, please run the rake task as follows.
 ```console
  % bundle exec rake strings:generate\[',,,,false,true']
 ```
