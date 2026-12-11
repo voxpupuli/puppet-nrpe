@@ -23,7 +23,7 @@ describe 'nrpe::config::ssl' do
         it do
           is_expected.to contain_concat__fragment('nrpe ssl fragment')
             .with_content(%r{^ssl_version=TLSv1\.2\+$})
-            .with_content(%r{^ssl_cipher_list=DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES256-SHA256$})
+            .with_content(%r{^ssl_cipher_list=ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305$})
             .with_content(%r{^ssl_client_certs=1$})
             .with_content(%r{^ssl_logging=0x00$})
         end
