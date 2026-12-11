@@ -64,6 +64,7 @@
 #   The default file mode to use when creating NRPE command files in the includedir.
 # @param supplementary_groups
 #   If set, the `nrpe_user` will be added to these supplementary groups.
+#   When non-empty, the module manages the user resource even if `manage_user` is `false`, and creates the user if it is absent.
 # @param nrpe_ssl_dir
 #   The directory that SSL certificates and keys will be created in.
 # @param ssl_cert_file_content
@@ -95,7 +96,7 @@
 # @param manage_group
 #   Whether to manage the group nrpe uses.
 # @param manage_user
-#   Whether to manage the user nrpe uses.
+#   Whether to manage the user nrpe uses.  The user is still managed when `supplementary_groups` is non-empty.
 # @param user_comment
 #   An optional string to use for the user's GECOS field.
 # @param user_home_dir

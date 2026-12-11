@@ -284,6 +284,7 @@ Default value: `'0644'`
 Data type: `Array[String[1]]`
 
 If set, the `nrpe_user` will be added to these supplementary groups.
+When non-empty, the module manages the user resource even if `manage_user` is `false`, and creates the user if it is absent.
 
 Default value: `[]`
 
@@ -411,7 +412,7 @@ Default value: `false`
 
 Data type: `Boolean`
 
-Whether to manage the user nrpe uses.
+Whether to manage the user nrpe uses.  The user is still managed when `supplementary_groups` is non-empty.
 
 Default value: `false`
 
