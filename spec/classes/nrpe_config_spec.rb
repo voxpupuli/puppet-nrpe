@@ -34,7 +34,7 @@ describe 'nrpe::config' do
             .with_content(%r{^debug=0$})
             .with_content(%r{^command_timeout=60$})
             .with_content(%r{^connection_timeout=300$})
-            .with_content(%r{^allow_weak_random_seed=1$})
+            .with_content(%r{^allow_weak_random_seed=0$})
             .without_content(%r{^allow_bash_command_substitution=})
             .without_content(%r{^command_prefix=})
             .without_content(%r{^server_address=})
@@ -97,7 +97,7 @@ describe 'nrpe::config' do
               debug                           => true,
               command_timeout                 => 120,
               connection_timeout              => 600,
-              allow_weak_random_seed          => false,
+              allow_weak_random_seed          => true,
               nrpe_user                       => 'monitor',
               nrpe_group                      => 'monitor',
               nrpe_pid_file                   => '/run/monitor/nrpe.pid',
@@ -118,7 +118,7 @@ describe 'nrpe::config' do
             .with_content(%r{^debug=1$})
             .with_content(%r{^command_timeout=120$})
             .with_content(%r{^connection_timeout=600$})
-            .with_content(%r{^allow_weak_random_seed=0$})
+            .with_content(%r{^allow_weak_random_seed=1$})
             .with_content(%r{^nrpe_user=monitor$})
             .with_content(%r{^nrpe_group=monitor$})
             .with_content(%r{^pid_file=/run/monitor/nrpe\.pid$})
