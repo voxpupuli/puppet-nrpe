@@ -89,6 +89,21 @@ describe 'nrpe::config::ssl' do
         it { is_expected.to contain_file('/etc/nrpe-tls/nrpe-key.pem').with_mode('0640').with_owner('root') }
       end
 
+      context 'with ssl_version TLSv1.3+' do
+        let(:pre_condition) do
+          <<~PUPPET
+            class { 'nrpe':
+              ssl_cert_file_content       => 'cert file content',
+              ssl_privatekey_file_content => 'key file content',
+              ssl_cacert_file_content     => 'ca cert file content',
+              ssl_version                 => 'TLSv1.3+',
+            }
+          PUPPET
+        end
+
+        it { is_expected.to contain_concat__fragment('nrpe ssl fragment').with_content(%r{^ssl_version=TLSv1\.3\+$}) }
+      end
+
       context 'with ssl_client_certs no' do
         let(:pre_condition) do
           <<~PUPPET
