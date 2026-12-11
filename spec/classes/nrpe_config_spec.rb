@@ -138,7 +138,7 @@ describe 'nrpe::config' do
         let(:pre_condition) do
           'class {\'nrpe\':
             ssl_cert_file_content       => \'cert file content\',
-            ssl_privatekey_file_content => \'key file content\',
+            ssl_privatekey_file_content => Sensitive(\'key file content\'),
             ssl_cacert_file_content     => \'ca cert file content\',
            }'
         end
