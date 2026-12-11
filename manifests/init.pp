@@ -12,7 +12,7 @@
 #
 # @example With SSL
 #   class { 'nrpe':
-#     allowed_hosts               => 'nagios.example.org',
+#     allowed_hosts               => ['nagios.example.org'],
 #     ssl_cert_file_content       => file('profile/ssl/nagios.example.org.crt'),
 #     ssl_privatekey_file_content => file('profile/ssl/nagios.example.org.key'),
 #     ssl_cacert_file_content     => file('profile/ssl/GeoTrust_RSA_CA_2018.crt'),
