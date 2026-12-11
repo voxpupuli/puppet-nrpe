@@ -13,7 +13,7 @@ describe 'nrpe::config::ssl' do
         let(:pre_condition) do
           'class {\'nrpe\':
             ssl_cert_file_content       => \'cert file content\',
-            ssl_privatekey_file_content => \'key file content\',
+            ssl_privatekey_file_content => Sensitive(\'key file content\'),
             ssl_cacert_file_content     => \'ca cert file content\',
            }'
         end
@@ -33,12 +33,12 @@ describe 'nrpe::config::ssl' do
           it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl').with_ensure('directory') }
           it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl/ca-cert.pem').with_ensure('file').with_content('ca cert file content') }
           it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl/nrpe-cert.pem').with_ensure('file').with_content('cert file content') }
-          it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl/nrpe-key.pem').with_ensure('file').with_content('key file content') }
+          it { is_expected.to contain_file('/usr/local/etc/nrpe-ssl/nrpe-key.pem').with_ensure('file').with_content(sensitive('key file content')) }
         else
           it { is_expected.to contain_file('/etc/nagios/nrpe-ssl').with_ensure('directory') }
           it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/ca-cert.pem').with_ensure('file').with_content('ca cert file content') }
           it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/nrpe-cert.pem').with_ensure('file').with_content('cert file content') }
-          it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/nrpe-key.pem').with_ensure('file').with_content('key file content') }
+          it { is_expected.to contain_file('/etc/nagios/nrpe-ssl/nrpe-key.pem').with_ensure('file').with_content(sensitive('key file content')) }
         end
 
         case facts[:os]['family']
@@ -64,7 +64,7 @@ describe 'nrpe::config::ssl' do
           <<~PUPPET
             class { 'nrpe':
               ssl_cert_file_content       => 'cert file content',
-              ssl_privatekey_file_content => 'key file content',
+              ssl_privatekey_file_content => Sensitive('key file content'),
               ssl_cacert_file_content     => 'ca cert file content',
               ssl_version                 => 'TLSv1.2',
               ssl_ciphers                 => ['ECDHE-RSA-AES256-GCM-SHA384', 'ECDHE-RSA-AES128-GCM-SHA256'],
@@ -89,12 +89,26 @@ describe 'nrpe::config::ssl' do
         it { is_expected.to contain_file('/etc/nrpe-tls/nrpe-key.pem').with_mode('0640').with_owner('root') }
       end
 
-      context 'with ssl_client_certs no' do
+      context 'with non-Sensitive ssl_privatekey_file_content' do
         let(:pre_condition) do
           <<~PUPPET
             class { 'nrpe':
               ssl_cert_file_content       => 'cert file content',
               ssl_privatekey_file_content => 'key file content',
+              ssl_cacert_file_content     => 'ca cert file content',
+            }
+          PUPPET
+        end
+
+        it { is_expected.to compile.and_raise_error(%r{ssl_privatekey_file_content}) }
+      end
+
+      context 'with ssl_client_certs no' do
+        let(:pre_condition) do
+          <<~PUPPET
+            class { 'nrpe':
+              ssl_cert_file_content       => 'cert file content',
+              ssl_privatekey_file_content => Sensitive('key file content'),
               ssl_cacert_file_content     => 'ca cert file content',
               ssl_client_certs            => 'no',
             }

@@ -55,7 +55,7 @@ describe 'nrpe class with ssl' do
       class { 'nrpe':
         ssl_cacert_file_content     => file('/root/nrpe-pki/ca-cert.pem'),
         ssl_cert_file_content       => file('/root/nrpe-pki/server-cert.pem'),
-        ssl_privatekey_file_content => file('/root/nrpe-pki/server-key.pem'),
+        ssl_privatekey_file_content => Sensitive(file('/root/nrpe-pki/server-key.pem')),
         ssl_client_certs            => '#{ssl_client_certs}',
       }
 
