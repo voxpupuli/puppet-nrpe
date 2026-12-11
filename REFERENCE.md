@@ -331,7 +331,7 @@ Default value: `$nrpe::params::ssl_version`
 
 Data type: `Array[String[1]]`
 
-An array of ciphers that should be allowed by NRPE.  The defaults are for RSA keys and were taken from https://github.com/ssllabs/research/wiki/SSL-and-TLS-Deployment-Best-Practices.
+An array of TLSv1.2 and older ciphers that should be allowed by NRPE.  The defaults support RSA and ECDSA keys and are the TLSRef (formerly Mozilla) intermediate configuration (v6.0) from https://configurator.tlsref.org/.
 
 Default value: `$nrpe::params::ssl_ciphers`
 
