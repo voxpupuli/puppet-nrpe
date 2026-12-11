@@ -235,7 +235,7 @@ Default value: `$nrpe::params::connection_timeout`
 
 Data type: `Boolean`
 
-Determines whether or not the NRPE daemon will use weak sources of randomness
+Determines whether or not the NRPE daemon will use weak sources of randomness if a strong source is not available.
 
 Default value: `$nrpe::params::allow_weak_random_seed`
 
