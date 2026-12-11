@@ -164,7 +164,8 @@ class nrpe (
   String[1]                            $service_name                    = $nrpe::params::nrpe_service,
 ) inherits nrpe::params {
   # Extra validation
-  if $ssl_cert_file_content {
+  if $ssl_cert_file_content or $ssl_privatekey_file_content or $ssl_cacert_file_content {
+    assert_type(String[1], $ssl_cert_file_content)
     assert_type(String[1], $ssl_privatekey_file_content)
     assert_type(String[1], $ssl_cacert_file_content)
   }

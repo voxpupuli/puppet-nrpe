@@ -186,6 +186,12 @@ describe 'nrpe' do
           }
         end
       end
+
+      context 'when only ssl_privatekey_file_content is set' do
+        let(:params) { { 'ssl_privatekey_file_content' => 'key file content' } }
+
+        it { is_expected.to compile.and_raise_error(%r{expects a String value, got Undef}) }
+      end
     end
   end
 end
