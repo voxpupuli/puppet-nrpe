@@ -28,7 +28,6 @@ describe 'nrpe::config' do
           is_expected.to contain_concat__fragment('nrpe main config')
             .with_content(%r{^log_facility=daemon$})
             .with_content(%r{^server_port=5666$})
-            .with_content(%r{^server_address=0\.0\.0\.0$})
             .with_content(%r{^listen_queue_size=16$})
             .with_content(%r{^allowed_hosts=127\.0\.0\.1$})
             .with_content(%r{^dont_blame_nrpe=0$})
@@ -38,6 +37,7 @@ describe 'nrpe::config' do
             .with_content(%r{^allow_weak_random_seed=1$})
             .without_content(%r{^allow_bash_command_substitution=})
             .without_content(%r{^command_prefix=})
+            .without_content(%r{^server_address=})
         end
 
         case facts[:os]['family']
@@ -69,6 +69,18 @@ describe 'nrpe::config' do
 
           it { is_expected.to contain_concat__fragment('nrpe includedir').with_content("include_dir=/etc/nrpe.d\n") }
         end
+      end
+
+      context 'when server_address is an IPv4 address' do
+        let(:pre_condition) { "class { 'nrpe': server_address => '0.0.0.0' }" }
+
+        it { is_expected.to contain_concat__fragment('nrpe main config').with_content(%r{^server_address=0\.0\.0\.0$}) }
+      end
+
+      context 'when server_address is an IPv6 address' do
+        let(:pre_condition) { "class { 'nrpe': server_address => '::' }" }
+
+        it { is_expected.to contain_concat__fragment('nrpe main config').with_content(%r{^server_address=::$}) }
       end
 
       context 'with custom parameters' do

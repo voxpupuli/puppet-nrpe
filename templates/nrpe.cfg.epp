@@ -2,7 +2,7 @@
   String                                           $log_facility,
   Stdlib::Absolutepath                             $nrpe_pid_file,
   Stdlib::Port                                     $server_port,
-  Stdlib::IP::Address                              $server_address,
+  Optional[Stdlib::IP::Address]                    $server_address,
   String                                           $nrpe_user,
   String                                           $nrpe_group,
   Array[Variant[Stdlib::Fqdn,Stdlib::IP::Address]] $allowed_hosts,
@@ -51,7 +51,9 @@ server_port=<%= $server_port %>
 # and you do not want nrpe to bind on all interfaces.
 # NOTE: This option is ignored if NRPE is running under either inetd or xinetd
 
+<%- if $server_address { -%>
 server_address=<%= $server_address %>
+<%- } -%>
 
 
 
