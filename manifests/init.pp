@@ -14,7 +14,7 @@
 #   class { 'nrpe':
 #     allowed_hosts               => 'nagios.example.org',
 #     ssl_cert_file_content       => file('profile/ssl/nagios.example.org.crt'),
-#     ssl_privatekey_file_content => file('profile/ssl/nagios.example.org.key'),
+#     ssl_privatekey_file_content => Sensitive(file('profile/ssl/nagios.example.org.key')),
 #     ssl_cacert_file_content     => file('profile/ssl/GeoTrust_RSA_CA_2018.crt'),
 #     ssl_client_certs            => 'require',
 #   }
@@ -69,7 +69,8 @@
 # @param ssl_cert_file_content
 #   A string containing the SSL Certificate.
 # @param ssl_privatekey_file_content
-#   A string containing the SSL private **KEY**.  It is recommended to source this parameter from hiera and use EYAML or similar to encrypt the data.
+#   The SSL private **KEY**, as `Sensitive`.  It is recommended to source this parameter from hiera and use EYAML or similar to encrypt the data.
+#   When using hiera, set `lookup_options` for `nrpe::ssl_privatekey_file_content` with `convert_to: Sensitive`.
 # @param ssl_cacert_file_content
 #   A string containing the SSL CA Cert file contents.
 # @param ssl_version
@@ -135,7 +136,7 @@ class nrpe (
   Stdlib::Absolutepath                 $nrpe_pid_file                   = $nrpe::params::nrpe_pid_file,
   Stdlib::Absolutepath                 $nrpe_ssl_dir                    = $nrpe::params::nrpe_ssl_dir,
   Optional[String[1]]                  $ssl_cert_file_content           = undef,
-  Optional[String[1]]                  $ssl_privatekey_file_content     = undef,
+  Optional[Sensitive[String[1]]]       $ssl_privatekey_file_content     = undef,
   Optional[String[1]]                  $ssl_cacert_file_content         = undef,
   Nrpe::Sslversion                     $ssl_version                     = $nrpe::params::ssl_version,
   Array[String[1]]                     $ssl_ciphers                     = $nrpe::params::ssl_ciphers,
@@ -164,7 +165,7 @@ class nrpe (
 ) inherits nrpe::params {
   # Extra validation
   if $ssl_cert_file_content {
-    assert_type(String[1], $ssl_privatekey_file_content)
+    assert_type(Sensitive[String[1]], $ssl_privatekey_file_content)
     assert_type(String[1], $ssl_cacert_file_content)
   }
 

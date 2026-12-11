@@ -62,7 +62,7 @@ class { 'nrpe':
 class { 'nrpe':
   allowed_hosts               => 'nagios.example.org',
   ssl_cert_file_content       => file('profile/ssl/nagios.example.org.crt'),
-  ssl_privatekey_file_content => file('profile/ssl/nagios.example.org.key'),
+  ssl_privatekey_file_content => Sensitive(file('profile/ssl/nagios.example.org.key')),
   ssl_cacert_file_content     => file('profile/ssl/GeoTrust_RSA_CA_2018.crt'),
   ssl_client_certs            => 'require',
 }
@@ -305,9 +305,10 @@ Default value: `undef`
 
 ##### <a name="-nrpe--ssl_privatekey_file_content"></a>`ssl_privatekey_file_content`
 
-Data type: `Optional[String[1]]`
+Data type: `Optional[Sensitive[String[1]]]`
 
-A string containing the SSL private **KEY**.  It is recommended to source this parameter from hiera and use EYAML or similar to encrypt the data.
+The SSL private **KEY**, as `Sensitive`.  It is recommended to source this parameter from hiera and use EYAML or similar to encrypt the data.
+When using hiera, set `lookup_options` for `nrpe::ssl_privatekey_file_content` with `convert_to: Sensitive`.
 
 Default value: `undef`
 
