@@ -4,6 +4,55 @@ All notable changes to this project will be documented in this file.
 Each new release typically also includes the latest modulesync defaults.
 These should not affect the functionality of the module.
 
+## [v7.0.0](https://github.com/voxpupuli/puppet-nrpe/tree/v7.0.0) (2026-12-11)
+
+[Full Changelog](https://github.com/voxpupuli/puppet-nrpe/compare/v6.0.0...v7.0.0)
+
+**Breaking changes:**
+
+- Allow server\_address to be unset to bind on all interfaces [\#118](https://github.com/voxpupuli/puppet-nrpe/pull/118) ([bwitt](https://github.com/bwitt))
+- Drop EOL OS: Scientific 7, Debian 11, Ubuntu 18.04/20.04, FreeBSD 13 and EL7 [\#109](https://github.com/voxpupuli/puppet-nrpe/pull/109) ([alaunay](https://github.com/alaunay))
+- correct PID for Debian family and update Debian family version in com… [\#97](https://github.com/voxpupuli/puppet-nrpe/pull/97) ([kapouik](https://github.com/kapouik))
+- Drop puppet, update openvox minimum version to 8.19 [\#88](https://github.com/voxpupuli/puppet-nrpe/pull/88) ([TheMeier](https://github.com/TheMeier))
+- Drop Puppet 6 support [\#72](https://github.com/voxpupuli/puppet-nrpe/pull/72) ([bastelfreak](https://github.com/bastelfreak))
+- Allow to run on FreeBSD and update OS versions [\#52](https://github.com/voxpupuli/puppet-nrpe/pull/52) ([kapouik](https://github.com/kapouik))
+- Nrpe::Syslogfacility -\> Stdlib::Syslogfacility [\#22](https://github.com/voxpupuli/puppet-nrpe/pull/22) ([bastelfreak](https://github.com/bastelfreak))
+
+**Implemented enhancements:**
+
+- Add FreeBSD 15 support [\#112](https://github.com/voxpupuli/puppet-nrpe/pull/112) ([alaunay](https://github.com/alaunay))
+- Add Ubuntu 26.04 support [\#111](https://github.com/voxpupuli/puppet-nrpe/pull/111) ([alaunay](https://github.com/alaunay))
+- Add OS support for RPM based family \(AlmaLinux, CentOS, OracleLinux, RedHat, Rocky\) [\#110](https://github.com/voxpupuli/puppet-nrpe/pull/110) ([alaunay](https://github.com/alaunay))
+- Allow owner and group on command and plugin files [\#108](https://github.com/voxpupuli/puppet-nrpe/pull/108) ([alaunay](https://github.com/alaunay))
+- puppetlabs/concat: Allow 10.x [\#105](https://github.com/voxpupuli/puppet-nrpe/pull/105) ([bastelfreak](https://github.com/bastelfreak))
+- puppetlabs/stdlib: Allow 10.x [\#104](https://github.com/voxpupuli/puppet-nrpe/pull/104) ([bastelfreak](https://github.com/bastelfreak))
+- Update requirements to allow OpenVox 9 [\#103](https://github.com/voxpupuli/puppet-nrpe/pull/103) ([sebastianrakel](https://github.com/sebastianrakel))
+- Add support for Debian 12 [\#90](https://github.com/voxpupuli/puppet-nrpe/pull/90) ([smortex](https://github.com/smortex))
+- metadata.json: Add OpenVox [\#86](https://github.com/voxpupuli/puppet-nrpe/pull/86) ([jstraw](https://github.com/jstraw))
+- Update puppetlabs-concat and fix tests on Oracle Linux [\#77](https://github.com/voxpupuli/puppet-nrpe/pull/77) ([sagepe](https://github.com/sagepe))
+- Add Puppet 8 support [\#75](https://github.com/voxpupuli/puppet-nrpe/pull/75) ([bastelfreak](https://github.com/bastelfreak))
+- puppetlabs/stdlib: Allow 9.x [\#74](https://github.com/voxpupuli/puppet-nrpe/pull/74) ([bastelfreak](https://github.com/bastelfreak))
+- Add the ability to manage the user and group for nrpe [\#39](https://github.com/voxpupuli/puppet-nrpe/pull/39) ([coreone](https://github.com/coreone))
+
+**Fixed bugs:**
+
+- Fix `allow_bash_command_substitution` [\#115](https://github.com/voxpupuli/puppet-nrpe/pull/115) ([bwitt](https://github.com/bwitt))
+- Fix Gentoo test coverage [\#107](https://github.com/voxpupuli/puppet-nrpe/pull/107) ([alaunay](https://github.com/alaunay))
+
+**Closed issues:**
+
+- Release of 6.0.1rc1 onto forge [\#85](https://github.com/voxpupuli/puppet-nrpe/issues/85)
+- Hiera nrpe::plugins and hiera:commands not working on ubuntu 20.04 and 22.04 [\#67](https://github.com/voxpupuli/puppet-nrpe/issues/67)
+- Dependency update [\#66](https://github.com/voxpupuli/puppet-nrpe/issues/66)
+- Parameter allowed\_hosts does not accept IP Addresses with subnets \(xyz/subnet\) [\#46](https://github.com/voxpupuli/puppet-nrpe/issues/46)
+- server\_address [\#45](https://github.com/voxpupuli/puppet-nrpe/issues/45)
+- Required packages vary in different Debian releases [\#35](https://github.com/voxpupuli/puppet-nrpe/issues/35)
+- No way of changing nrpe::command file owner or group [\#13](https://github.com/voxpupuli/puppet-nrpe/issues/13)
+
+**Merged pull requests:**
+
+- Remove reference to  `recurse => true` from example Class\['nrpe'\] definition in README.md [\#51](https://github.com/voxpupuli/puppet-nrpe/pull/51) ([vollmerk](https://github.com/vollmerk))
+
 ## [v6.0.0](https://github.com/voxpupuli/puppet-nrpe/tree/v6.0.0) (2023-03-10)
 
 [Full Changelog](https://github.com/voxpupuli/puppet-nrpe/compare/v5.0.0...v6.0.0)
@@ -38,7 +87,7 @@ These should not affect the functionality of the module.
 
 **Implemented enhancements:**
 
-- Support IP addresses with subnets in allowed\_hosts [\#47](https://github.com/voxpupuli/puppet-nrpe/pull/47) ([mleiner](https://github.com/mleiner))
+- Support IP addresses with subnets in allowed\_hosts [\#47](https://github.com/voxpupuli/puppet-nrpe/pull/47) ([ghost](https://github.com/ghost))
 - Add pid directory management [\#38](https://github.com/voxpupuli/puppet-nrpe/pull/38) ([coreone](https://github.com/coreone))
 
 **Fixed bugs:**
