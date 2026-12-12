@@ -22,14 +22,17 @@
 #   Whether the command should use sudo.
 # @param sudo_user
 #   The user to run the command as when using sudo.
+# @param sudo_command
+#   Path to the sudo command.  Only used when `sudo` is `true`.  When `undef`, uses `$nrpe::params::sudo_command`.
 define nrpe::command (
-  String[1]                  $command,
-  Enum['present', 'absent']  $ensure    = present,
-  Optional[Stdlib::Filemode] $file_mode = undef,
-  String[1]                  $owner     = 'root',
-  Optional[String[1]]        $group     = undef,
-  Boolean                    $sudo      = false,
-  String[1]                  $sudo_user = 'root',
+  String[1]                      $command,
+  Enum['present', 'absent']      $ensure       = present,
+  Optional[Stdlib::Filemode]     $file_mode    = undef,
+  String[1]                      $owner        = 'root',
+  Optional[String[1]]            $group        = undef,
+  Boolean                        $sudo         = false,
+  String[1]                      $sudo_user    = 'root',
+  Optional[Stdlib::Absolutepath] $sudo_command = undef,
 ) {
   include nrpe
 
@@ -42,7 +45,7 @@ define nrpe::command (
         'command'      => $command,
         'sudo'         => $sudo,
         'sudo_user'    => $sudo_user,
-        'sudo_command' => $nrpe::params::sudo_command,
+        'sudo_command' => pick($sudo_command, $nrpe::params::sudo_command),
         'libdir'       => $nrpe::params::libdir,
       },
     ),

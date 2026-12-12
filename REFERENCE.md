@@ -509,6 +509,7 @@ The following parameters are available in the `nrpe::command` defined type:
 * [`group`](#-nrpe--command--group)
 * [`sudo`](#-nrpe--command--sudo)
 * [`sudo_user`](#-nrpe--command--sudo_user)
+* [`sudo_command`](#-nrpe--command--sudo_command)
 
 ##### <a name="-nrpe--command--name"></a>`name`
 
@@ -567,6 +568,14 @@ Data type: `String[1]`
 The user to run the command as when using sudo.
 
 Default value: `'root'`
+
+##### <a name="-nrpe--command--sudo_command"></a>`sudo_command`
+
+Data type: `Optional[Stdlib::Absolutepath]`
+
+Path to the sudo command.  Only used when `sudo` is `true`.  When `undef`, uses `$nrpe::params::sudo_command`.
+
+Default value: `undef`
 
 ### <a name="nrpe--plugin"></a>`nrpe::plugin`
 
