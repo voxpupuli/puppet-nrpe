@@ -165,7 +165,7 @@ class nrpe::params {
   $command_prefix                  = undef
   $debug                           = false
   $connection_timeout              = 300
-  $allow_weak_random_seed          = true
+  $allow_weak_random_seed          = false
   $listen_queue_size               = 16
 
   $ssl_version                 = 'TLSv1.2+'

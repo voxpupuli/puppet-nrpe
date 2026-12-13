@@ -51,7 +51,7 @@
 # @param connection_timeout
 #   Specifies the maximum number of seconds that the NRPE daemon will wait for a connection to be established before exiting.
 # @param allow_weak_random_seed
-#   Determines whether or not the NRPE daemon will use weak sources of randomness
+#   Determines whether or not the NRPE daemon will use weak sources of randomness if a strong source is not available.
 # @param allow_bash_command_substitution
 #   Determines whether or not the NRPE daemon will allow clients to specify arguments that contain bash command substitutions of the form `$(...)`. ** ENABLING THIS OPTION IS A HIGH SECURITY RISK! **
 # @param nrpe_user
